@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Task</title>
+    <style>
+        /* Reset & fonts */
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #ffe6f2; /* soft pink */
+        }
+
+        .container {
+            max-width: 400px;
+            margin: 80px auto;
+            background: #ffb6c1; /* pink card */
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        h2 {
+            color: #fff;
+            margin-bottom: 25px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            border: none;
+            border-radius: 8px;
+            outline: none;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #ff69b4; /* deeper pink */
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background: #ff1493; /* darker pink on hover */
+        }
+
+        a.back-link {
+            display: block;
+            margin-top: 20px;
+            color: #fff;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        a.back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Update Task</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+            <input type="text" name="task" value="{{ task.name }}" required>
+            <button type="submit">Update</button>
+        </form>
+
+        <a href="{% url 'home' %}" class="back-link">← Back to Dashboard</a>
+    </div>
+
+</body>
+</html>
